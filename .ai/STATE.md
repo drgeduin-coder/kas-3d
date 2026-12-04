@@ -36,3 +36,11 @@ CURRENT OBJECTIVE: prepare isolated staging, recoverable backup and rollback bef
 - No backup or restore claimed. No source code changes, production mutation or deployment performed. P00.02 remains INCOMPLETE pending staging and backup readiness.
 ## NEXT ACTION
 Check whether existing PostgreSQL/Docker tools are available outside PATH or on other approved workstation. Select isolated staging approach with synthetic data; get explicit approval before any installation or cost. Verify preview isolation, production release and backup/restore before feature implementation. Do not connect development writes to production.
+
+## PC PREFLIGHT (2026-12-04)
+- User uses PC as primary local development environment, laptop for connector-based work.
+- DESKTOP-BL2SQPV online. Free bytes C 19825418240, D 178530070528, E 263926784000. Git, Node/npm, Docker Engine 29.9.2 and Supabase CLI 2.121.0 available. No installations or upgrades needed for preflight.
+- Existing Supabase/Postgres images available. Docker data location on Windows not yet conclusively verified. Existing running Dentaqore Business container dqbiz-fin01-t2b-postgres must not be touched. No Docker cleanup or container changes.
+- git ls-remote to repository failed: Could not resolve host: github.com. GitHub connector still accessible. No clone performed. Do not bypass network/security restrictions; determine whether connectivity is intentionally restricted before attempting remediation.
+- Proposed workspace on D drive; exact directory not yet selected/created. Staging, backup/restore and deployed release verification remain incomplete. No production changes or feature code changes.
+- Next: verify PC network/DNS safely, resolve access with user if intentional isolation; verify Docker disk location, choose unique local workspace and project ID/ports, then prepare synthetic staging. P00.02 remains BLOCKED on local Git connectivity and pending backup readiness.
