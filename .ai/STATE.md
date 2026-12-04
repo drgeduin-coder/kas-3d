@@ -29,5 +29,10 @@ CURRENT OBJECTIVE: prepare isolated staging, recoverable backup and rollback bef
 - Verify Cloudflare production release and preview isolation; protect preview from unauthorized access.
 - Capture recoverable backup securely outside GitHub; test restore and rollback.
 - Define correction ledger semantics before implementation; preserve historical handover and reconcile without silently changing closed periods.
+## PREPARATION EVIDENCE (2026-12-04)
+- Feature branch and requirements document created; documentation commit a74db159348767ec33d197917d3d52eae72b7c3a. Main rechecked unchanged at base commit.
+- Desktop Commander DESKTOP-VNUBN7L online; free C 48,967,987,200 bytes, D 38,558,629,888 bytes. Node/npm detected; git/docker/supabase/psql/pg_dump not detected in command path. First shell preflight had quoting error, corrected retry succeeded. No installation performed.
+- Requirements document is a condensed baseline; original user requirements remain authoritative subject to latest access correction. Both owners and existing dual-module admin should see both launcher cards; future BDC-only users isolated.
+- No backup or restore claimed. No source code changes, production mutation or deployment performed. P00.02 remains INCOMPLETE pending staging and backup readiness.
 ## NEXT ACTION
-Read-only local preflight then prepare staging/backup plan. Continue safe in-scope steps; stop for installation/cost/production change approval or blocker.
+Check whether existing PostgreSQL/Docker tools are available outside PATH or on other approved workstation. Select isolated staging approach with synthetic data; get explicit approval before any installation or cost. Verify preview isolation, production release and backup/restore before feature implementation. Do not connect development writes to production.
