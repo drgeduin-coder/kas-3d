@@ -9,7 +9,7 @@ SUPABASE_PROJECT: erizugopfzsapxigtuxg
 CHECKPOINT: 3DCM-P00.02
 STATUS: BLOCKED on actual Auth/API integration and remaining recovery/release gates.
 ## CURRENT OBJECTIVE
-Complete preparation gates; then implement P01 rebranding/launcher. Do not repeat valid evidence.
+Complete remaining preparation gates. Independent P01–P05 design and offline simulation completed while P00 is blocked; integrate actual app only after prerequisite gates. Do not repeat valid evidence.
 ## LOCKED DECISIONS
 - Latest owner workflow decision: ChatGPT Project is primary. GitHub Connector for source/docs; Desktop Commander for necessary PC operations; Supabase Connector for authorized DB work. No further Codex setup or dependency. Existing Codex CLI install/login is optional; no cleanup/uninstall without separate permission.
 - Owner wants autonomous efficient execution: combine related actions, reuse PASS evidence, ask only for actual blockers, destructive/paid/production actions or material business decisions.
@@ -30,10 +30,12 @@ Complete preparation gates; then implement P01 rebranding/launcher. Do not repea
 - AGENTS.md: project guardrails.
 - docs/3d-cash-manager-requirements.md: condensed approved requirement; original user document authoritative subject to latest access correction.
 - docs/3d-cash-manager-p00.02.md: detailed evidence, fingerprint hashes, recovery drill limitations and closed-period correction design. Latest evidence commit 20a9c75ba7b64e4a00eae80470e767f953818449.
-- supabase/migrations/: original migration baseline. No new feature source changes yet.
+- supabase/migrations/: original migration baseline. No new live feature source changes yet.
+- docs/3d-cash-manager-design-p01-p05.md: implementation-ready design draft, RPC/locking/idempotency, membership and reporting contracts, offline prototype test evidence. Commit d99245620931bfffd2b83deccc491bcaa6fcf589.
+- Offline artifact 3d-cash-manager-prototype.html in conversation, SHA256 4ec7c5017fa90e1b48870875b6cea4dc73672bc604ecbf675c4836eed8edaab4. Not in repo and not production code. Chromium simulation 7 grouped checks PASS, zero outbound HTTP/uncaught errors; no actual Auth/RLS/DB concurrency proof.
 ## DO NOT REDO
-- Initial audit, repo clone/init, staging start checks, migration recovery/application, SQL RLS tests, schema parity, synthetic restore drill and six asset comparisons unless relevant state changes. Do not reinstall tools or restart Codex.
+- Initial audit, repo clone/init, staging start checks, migration recovery/application, SQL RLS tests, schema parity, synthetic restore drill, six asset comparisons and unchanged offline prototype tests unless relevant state changes. Do not reinstall tools or restart Codex.
 ## OPEN / NEXT ACTION
 - Actual Auth/API integration remains blocked by tool safety; use only supported authorized workflow when available, no bypass. Full independent restore including service/Auth/Storage and secure production recovery readiness not verified. Production backup must stay on authorized PC, outside GitHub/Cloud; no production backup import into exposed staging.
 - Internal Cloudflare Pages production branch/deployment identity and preview isolation unverified; no connector access confirmed and wrangler absent. No unsafe preview or production deployment.
-- Resolve remaining P00 gates before P01. No extra approval for routine safe actions; do not claim full P00 PASS. Owner's final approval still required before production change. Correction design in checkpoint docs; unresolved historical variance requires accounting decision before that feature.
+- Resolve remaining P00 gates before integrating P01 into actual app. Reuse tested offline design and database contracts; do not redesign from scratch. No extra approval for routine safe actions; do not claim full P00 PASS. Owner's final approval still required before production change. Correction design in checkpoint docs; unresolved historical variance requires accounting decision before that feature.
