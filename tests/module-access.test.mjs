@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {moduleAccess,canOpen,localConfig} from '../module-access.mjs';
+const active={active:true};
+for(const role of ['owner','admin'])test('dual '+role,()=>{const a=moduleAccess(active,[{module_id:'personal',role},{module_id:'bdc',role}]);assert.equal(canOpen(a,'personal'),true);assert.equal(canOpen(a,'bdc'),true)});
+test('BDC-only cannot open personal',()=>{const a=moduleAccess(active,[{module_id:'bdc',role:'admin'}]);assert.equal(canOpen(a,'personal'),false);assert.equal(canOpen(a,'bdc'),true)});
+test('inactive / absent / malformed deny',()=>{for(const m of [null,{active:false},{active:'true'}])assert.equal(canOpen(moduleAccess(m,[{module_id:'personal',role:'owner'}]),'personal'),false);assert.equal(canOpen(moduleAccess(active,[{module_id:'personal',role:'bogus'}]),'personal'),false);assert.equal(canOpen(moduleAccess(active,[]),'constructor'),false)});
+test('conflicting roles fail closed',()=>assert.throws(()=>moduleAccess(active,[{module_id:'bdc',role:'admin'},{module_id:'bdc',role:'owner'}])));
+test('local config fails closed',()=>{for(const cfg of [null,{url:'https://production.invalid',key:'test'},{url:'http://127.0.0.1:54321',key:''}])assert.throws(()=>localConfig(cfg,'localhost'));assert.throws(()=>localConfig({url:'http://127.0.0.1:54321',key:'test'},'example.invalid'));assert.equal(localConfig({url:'http://127.0.0.1:54321',key:'test'},'127.0.0.1').url,'http://127.0.0.1:54321')});
