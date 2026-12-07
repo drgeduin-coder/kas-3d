@@ -156,35 +156,31 @@ User-operated tests completed using existing local account. User first created e
 - Read-only final inventory/worktree check pending Remote Desktop call f7c516b6-bf1a-4b8c-a592-d476b875da62; do not rerun same pending call. Last verified committed bundle remains implementation-9d77255bb195.bundle, contains no cleanup draft. Draft expected uncommitted; verify working tree before next work. No new costs or production mutations. Remaining OAuth/token lifecycle, Android, backup/recovery and Cloudflare gates.
 
 
-## Consolidated P06 acceptance and release dependency matrix — 2026-12-07
-This is the latest index of the original P06-I01–I13 matrix; earlier status labels are historical. Evidence above remains authoritative. No completed scenarios are scheduled for repetition unless a relevant code/configuration change warrants regression.
+## Consolidated P06 acceptance and release dependency matrix — current handover 2026-12-07
+
+This matrix supersedes earlier status tables. Detailed evidence sections before and after it remain historical proof; use .ai/STATE.md as the current continuation baseline. No acceptance is upgraded solely because of handover.
 
 | Group | Latest verified evidence | Outstanding acceptance |
 | --- | --- | --- |
-| I01 Identity/release isolation | Local loopback fail-closed runtime, unpushed worktree, production baseline unchanged | BLOCKED: inspect internal Cloudflare Pages project production branch, preview branch policy, build/output and variable scopes; authorize only isolated nonproduction endpoint and redirect. No unsafe preview publication. |
-| I02 Auth | Actual synthetic Owner/Admin login/logout, nonmember denial, role transitions PASS. UI fixture signout/focus PASS | NOT RUN: actual token renewal/expiry and Google OAuth callback in approved isolated environment. Local Google provider absent. |
-| I03 Module authorization | SQL-level cross-module/inactive/outsider tests PASS; actual Owner/BDC-only Admin and revoke/grant UI PASS | Actual direct unauthorized API probes not fully verified; retain SQL-level distinction and do not retry blocked automation. |
-| I04 Personal regression | Actual source fixture PASS; actual Owner dashboard/history PASS; personal ledger hash unchanged | Preserve same two existing owners and existing admin access during eventual migration. Targeted regression after release config change. |
-| I05 Financial happy path | Actual staging receipts/expenses/handover and next zero period PASS; later active balance Rp1,990,000 | No repeat. |
-| I06 Ledger validation | SQL-level input/atomicity/permissions and UI rejection PASS | No repeat absent changed ledger. |
-| I07 Concurrency | Six targeted two-session scenarios PASS | No repeat absent changed lock/ledger. |
-| I08 Audit/correction | Actual owner correction, cancellation preservation and audit; SQL failure rollback and race PASS | No repeat absent changed audit/correction. |
-| I09 Attachments | Actual private upload/read, server good/bad PNG, attestation, abandon/retry, cancelled transaction evidence retained PASS | BLOCKED: cleanup draft only, not active; no deletion. Format preflight not antivirus/full decoder. Quota monitoring and recovery remain. |
-| I10 Reports | Actual user XLSX/PDF, Excel/native PDF reader and synthetic stress PASS | No repeat absent export change; full maximum performance not proven. |
-| I11 Responsive/PWA | Chrome fixtures at requested widths 390/1280; manifest PNG 192/512 delivered correctly | NOT RUN: actual Android installed PWA identity/update and privacy after logout. No local network exposure. |
-| I12 Recovery | Synthetic logical restore and photo byte archive/restore in same cluster PASS | BLOCKED: independent service DB/Auth/Storage restore, secure production backup destination and rollback rehearsal. No production backup created. |
-| I13 Final review | P01–P05 implemented locally, 18 commits at 9d77255, verified local bundle | NOT READY: release gates above, cleanup scope and user approval for P07. |
+| I01 Identity/release isolation | Local loopback fail-closed runtime; production main unchanged; user verified automatic preview disabled. Dedicated 16-file dist packaging, 7 tests and isolated browser PASS. | PARTIAL: existing preview access/backend isolation not proven; current Cloudflare build output still '.', hosted policy prepared but not integrated, exact HTTPS target not approved. |
+| I02 Auth | Actual synthetic Owner/Admin login/logout, nonmember denial, role transitions PASS. UI fixture signout/focus PASS. | IN PROGRESS: one real Owner session created 04:50:21 UTC; no refresh as of 05:36:33 UTC. Natural renewal, post-refresh read and logout/back privacy, expiry and isolated Google OAuth not yet verified. |
+| I03 Module authorization | SQL-level cross-module/inactive/outsider PASS; actual Owner/BDC-only Admin and revoke/grant UI PASS. | Actual direct unauthorized API probes not fully verified; do not retry blocked automation. |
+| I04 Personal regression | Actual source fixture PASS; actual Owner dashboard/history PASS; personal ledger hash unchanged. | Preserve same two existing owners and existing admin; targeted regression only after relevant release changes. |
+| I05 Financial happy path | Actual staging receipts/expenses/handover and next zero period PASS; last verified active balance Rp1,990,000. | No repeat absent relevant change. |
+| I06 Ledger validation | SQL-level input/atomicity/permissions and UI rejection PASS. | No repeat absent changed ledger. |
+| I07 Concurrency | Six targeted two-session scenarios PASS. | No repeat absent changed lock/ledger. |
+| I08 Audit/correction | Actual owner correction, cancellation preservation and audit; SQL failure rollback and race PASS. | No repeat absent changed audit/correction. |
+| I09 Attachments | Actual private upload/read, server good/bad PNG, attestation, abandon/retry, cancelled transaction evidence retained PASS. | BLOCKED: uncommitted cleanup migration only, tested schema/privilege on isolated restore; no active integration/deletion. Preflight not antivirus/full decoder. |
+| I10 Reports | Actual user XLSX/PDF, Excel/native PDF reader and synthetic stress PASS. | Full maximum performance not proven; no repeat absent export change. |
+| I11 Responsive/PWA | Chrome fixtures 390/1280, manifest PNG 192/512 served correctly. | NOT RUN: actual Android installed PWA identity/update and privacy after logout, needs approved isolated HTTPS target. |
+| I12 Recovery | Synthetic logical restore and photo byte archive/restore same cluster PASS; 7-Zip synthetic encrypted archive capability PASS. | BLOCKED: independent DB/Auth/Storage service recovery, rollback rehearsal and secure production backup. Disk encryption unavailable to current permissions, no durable production backup. |
+| I13 Final review | P01–P05 implemented locally; 20 local commits at 37b37cd43ca9a7a1adb09c65da658367dbf7ec86; local bundle verified previously. | NOT READY: outstanding gates and separate P07 approval. |
 
-### Remaining operator dependencies in minimum practical order
-1. Resume PC connectivity. Last final read-only check f7c516b6-bf1a-4b8c-a592-d476b875da62 returned Timeout - no response from device; device listed Online, new unrelated source-inspection call 1c484e4f-f645-4403-ae3c-73b191a139c5 pending. Retrieve outcome; do not resend while pending. Do not retry previously safety-blocked cleanup integration.
-2. Actual local session test: use existing synthetic account and browser, no credential sharing or token extraction. Confirm automatic renewal with redacted session metadata (time/count only) and ordinary read after refresh, logout then no sensitive content after reload/back. Do not change expiry on production or alter security controls to force pass. Google OAuth requires authorized isolated provider/client/redirect, not production credentials.
-3. Cloudflare Pages inspection: read-only project kas-3d, capture production branch, preview branch settings, build command/output and names/scopes of variables (no values/secrets); compare to main baseline and staging plan. Do not modify settings or push runtime code. If preview cannot safely target a nonproduction HTTPS backend without added cost, report the dependency to owner before changing scope. Actual Android test depends on approved isolated HTTPS environment, not opening PC ports.
-4. Recovery: retain existing local synthetic restore evidence. Verify available encrypted backup destination and independent synthetic restore capacity before any authorized production export. Include DB, Auth, Storage object bytes and configuration inventory, exclude secrets from GitHub/logs; require integrity and authenticated service verification. Do not export actual records without explicit approval and verified destination. 
-5. Only after required gates pass and release candidate is verified, request separate owner approval for production migration/merge/deploy. No automatic release, no gate waiver.
-
-### Current stop condition
-PC commands unavailable despite Online listing. No new code, migrations, storage deletions, credentials, production changes, or software installation this turn. Consolidation only; original evidence and uncommitted cleanup draft retained.
-
+### Resume dependencies
+Use the ordered NEXT ACTION in .ai/STATE.md, not historical pending calls or old test instructions. No new development, test execution or production mutation during this handover. Read-only handover identity confirmed worktree path, branch, HEAD, 20 commits, sole untracked cleanup migration, bundle present (155104 bytes), staging DB running and Edge runtime up. Latest existing session metadata observation: one Owner session, created 2026-12-07 04:50:21.733373 UTC, refreshed_at null at 05:36:33.648794 UTC. No credentials/tokens retrieved. Local app listener not independently reverified by this handover; previous verified 127.0.0.1:8088 remains expected. Do not restart while natural refresh test ongoing.
+- Cloudflare owner manually saved Preview branch None and reopened dialog to verify. main and automatic production deployment unchanged. Evidence checkpoint 076a81708bf23a316c9593b784dd04b1420e0918. Existing preview URLs not restricted by this change.
+- Latest local source is NOT in remote feature branch or Codex Cloud checkout. Only documentation is synchronized. Do not use stale remote runtime as latest code, clone again, publish the local bundle, or promote draft cleanup migration. Codex must access exact authorized local worktree or stop at documentation/planning boundary.
+- The handover is documentation-only. No new tests/audits, installation, costs, production deployment, DB mutation, cleanup or source commit.
 
 ## Release preflight during actual session test — 2026-12-07
 - Actual synthetic Owner sign-in verified: one auth session created 04:50:21 UTC (11:50 WIB), no renewal as of 04:50:46 UTC. Local JWT lifetime 3600s; leave existing user-operated browser session active without lowering expiry, extracting tokens or restarting services. Check renewal timestamp after normal SDK refresh and then verify ordinary read, logout/back/reload. No claim of renewal PASS yet.
