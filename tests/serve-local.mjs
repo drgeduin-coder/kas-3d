@@ -7,8 +7,8 @@ const key=process.env.KAS3D_LOCAL_PUBLISHABLE_KEY;
 const api='http://127.0.0.1:54321';
 if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key??''))throw Error('A local publishable key is required');
 delete process.env.KAS3D_LOCAL_PUBLISHABLE_KEY;
-const allowed=new Set(['index.html','app.js','module-access.mjs','module-admin.mjs','bdc-ui.mjs','bdc-domain.mjs','bdc-correction.mjs','bdc-receipts.mjs','bdc-export.mjs','style.css','manifest.webmanifest','icon.svg','sw.js','runtime-config.js']);
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
+const allowed=new Set(['index.html','app.js','module-access.mjs','module-admin.mjs','bdc-ui.mjs','bdc-domain.mjs','bdc-correction.mjs','bdc-receipts.mjs','bdc-export.mjs','style.css','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','sw.js','runtime-config.js']);
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 const server=http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
