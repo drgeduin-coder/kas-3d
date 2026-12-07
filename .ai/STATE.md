@@ -10,8 +10,8 @@ PRODUCTION_BRANCH: main
 PRODUCTION_HEAD: 0698cd060aceac008bdff92a9adcf93fdb140781
 PRODUCTION_URL: https://kas-3d.pages.dev
 PRODUCTION_SUPABASE: erizugopfzsapxigtuxg
-CHECKPOINT: 3DCM-P00-SSL-ENFORCED-APP-SMOKE-20261207
-PREVIOUS_CHECKPOINT: 3DCM-P00-BACKUP-TLS-BLOCKED-20261207
+CHECKPOINT: 3DCM-P00-SSL-CONNECTION-TEST-PREPARED-20261207
+PREVIOUS_CHECKPOINT: 3DCM-P00-SSL-ENFORCED-APP-SMOKE-20261207
 STATUS: P01–P05 implemented locally; P06 PARTIAL, P00 release gates open; P07 NOT STARTED. NOT READY FOR GO-LIVE.
 LAST SESSION OBSERVATION: 2026-12-07 06:14:02.377 UTC / 13:14:02 WIB; Owner session count=0 after logout PASS.
 PURPOSE: active P06 local-only release-policy integration and handoff; no runtime publication or production changes.
@@ -76,7 +76,7 @@ All PASS labels scoped to evidence below, not full production readiness. Histori
 
 ## NEXT ACTION
 1. Confirm actual worktree `D:\AI-Studio\3D-Cash-Manager\implementation`, branch `local/3d-cash-manager-implementation`, HEAD `2750db105ce4def22bddaac59596edd8128833a8`, exact local runtime identity and staging before changes. Remote feature branch is docs + old source; never treat it as latest code. Preserve the sole untracked cleanup draft.
-2. FIRST: approved Enforce SSL change completed per owner, dashboard Healthy and existing app read smoke PASS. Locate downloaded CA certificate; read-only Downloads metadata lookup pending call a4565f72-589c-4a5f-8e4e-bed74ed34486; retrieve result, do not repeat original call. If not found ask owner for exact path from Chrome Downloads. Session pooler aws-1-ap-southeast-1.pooler.supabase.com:5432 db postgres user postgres.erizugopfzsapxigtuxg. Verify server identity via sslmode=verify-full and backend TLS with owner-operated authorized read-only connection, no password in chat/logs/arguments. Owner retains DB password. No direct IPv6 default route; native psql absent; cached client available. Production export not yet approved, production streaming adapter not verified. Use protected release runbook; no extra changes/cost, no repeat prior PASS tests. Other release gates remain.
+2. FIRST: owner opens D:\AI-Studio\3D-Cash-Manager\tools-age-v1.4.0\UJI-KONEKSI-SSL-KAS3D.cmd and privately enters existing DB password, reports output read_only=on and backend_ssl=t. New launcher hash 0FE7BC16506CEB7403245D16BD5213F1724F1F7E896350926B057AA3BA9254EE, cached PostgreSQL 17.11 image, read-only transaction only; no data export. CA found D:\EDUIN\Kas 3D\prod-ca-2021 (1).crt, SHA256 700723581420DD1AC98FD7E9AC529F0EF210EADCAF87FC868A3AD7D114C2F3B7, expiry 2031-04-26. Official server identity verification sslmode=verify-full and backend TLS query pending actual owner execution. Prior Downloads call a4565f72-589c-4a5f-8e4e-bed74ed34486 terminal timeout; do not resurrect. Evidence 06a8d98bc406e7e5fa9eb014eaa9f58b712af40f. No production connection by assistant or export; actual export requires separate approval and reviewed adapter. Other release gates remain. No repeat prior PASS tests.
 3. DO_NOT_REDO 2750db1 local release integration: 8 policy, 10 packaging, 6 module tests and Chrome/Owner/Admin UI regression PASS. Real hosted targets remain empty; Cloudflare build/output unchanged. Await approval of exact isolated HTTPS backend, provider/redirect and preview access isolation before actual hosted OAuth/Android or publication.
 4. Verify secure independent backup destination and recovery feasibility before any explicitly approved production data export. Recovery container is synthetic/local only. Cleanup safety blocker remains; no deletion, unsafe retry or promotion of draft cleanup migration.
 5. Complete remaining direct Auth/API/OAuth/Android, independent restore/rollback and release gating only in approved isolated environment, seek separate P07 approval after P06 and P00 gates. New safe P06 milestone -> focused local commit + local bundle proof + GitHub documentation [ci skip]. No source push/merge/deploy without approval.
