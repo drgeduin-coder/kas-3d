@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {hostedConfig,pagesConfig,APPROVED_HOSTED_TARGETS} from '../release-config.mjs';
+const preview={environment:'preview',hostname:'release-test.kas-3d.pages.dev',deploymentHost:'fixture123.kas-3d.pages.dev',branch:'release-test',url:'https://syntheticfixture.supabase.co'};
+const cfg={environment:'preview',url:preview.url,key:'sb_publishable_fixture'};
+const env={CF_PAGES:'1',CF_PAGES_BRANCH:preview.branch,CF_PAGES_URL:'https://'+preview.deploymentHost,KAS3D_SUPABASE_URL:cfg.url,KAS3D_SUPABASE_PUBLISHABLE_KEY:cfg.key};
+test('real checked-in hosted policy has zero approved targets',()=>{assert.equal(APPROVED_HOSTED_TARGETS.length,0);assert.throws(()=>hostedConfig(cfg,preview.hostname));assert.throws(()=>pagesConfig(env))});
+test('synthetic exact preview fixture accepted by pure policy only',()=>{assert.deepEqual(hostedConfig(cfg,preview.hostname,[preview]),cfg);assert.deepEqual(pagesConfig(env,[preview]),cfg)});
+test('preview cannot use production backend even with mistaken approval',()=>{const url='https://erizugopfzsapxigtuxg.supabase.co';assert.throws(()=>hostedConfig({...cfg,url},preview.hostname,[{...preview,url}]));assert.throws(()=>pagesConfig({...env,KAS3D_SUPABASE_URL:url},[{...preview,url}]))});
+test('secret, legacy token, missing key and wrong host rejected',()=>{for(const key of ['sb_secret_fixture','eyJ.fixture.fixture','',undefined])assert.throws(()=>hostedConfig({...cfg,key},preview.hostname,[preview]));assert.throws(()=>hostedConfig(cfg,'another.kas-3d.pages.dev',[preview]))});
+test('mismatched branch, deployment host and non-HTTPS rejected',()=>{for(const change of [{CF_PAGES_BRANCH:'main'},{CF_PAGES_URL:'https://wrong.kas-3d.pages.dev'},{CF_PAGES_URL:'http://'+preview.deploymentHost},{CF_PAGES:'0'},{KAS3D_SUPABASE_URL:'https://different.supabase.co'}])assert.throws(()=>pagesConfig({...env,...change},[preview]))});
