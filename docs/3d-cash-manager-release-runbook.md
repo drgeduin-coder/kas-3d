@@ -1,27 +1,34 @@
 # 3D Cash Manager — remaining roadmap and release runbook
-Updated 2026-12-08. Owner approved local-first P06, no additional hosted Supabase project. Planning and safety checklist, not an execution authorization or PASS claim.
+Updated 2026-12-08. Owner approved simplified local-first P06, no additional hosted Supabase project; production backup deferred until pre-release gate. Planning and safety checklist, not an execution authorization or PASS claim.
 Authoritative current status remains .ai/STATE.md; historical evidence remains docs/3d-cash-manager-p06-verification.md. Implementation local/3d-cash-manager-implementation at 2750db105ce4def22bddaac59596edd8128833a8. Protected main last verified 0698cd060aceac008bdff92a9adcf93fdb140781, kas-3d.pages.dev, Supabase erizugopfzsapxigtuxg. Do not substitute remote feature baseline for local implementation.
 
 ## Remaining roadmap
-P01–P05 local implementation and scoped tests PASS; P00 and P06 PARTIAL; P07 NOT STARTED. Planning estimate 12–18 effective work hours across 4–6 working days, approximately 3 hours/day; days are work blocks, not promised calendar dates. Dependencies may extend duration. Target additional cost Rp0.
+P01–P05 local implementation and scoped tests PASS; P00 and P06 PARTIAL; P07 NOT STARTED. The previous time estimate is historical, not a new commitment. Target additional cost Rp0. Owner approved resequencing on 2026-12-08 to stop disproportionate backup tooling work and prioritize only remaining release-critical checks.
 
-| Block | Estimate | Scope and exit condition |
-| --- | --- | --- |
-| 1 | 2–3 h | Backup preparation and secure source access; verify encrypted backup coverage and recovery procedure. Schedule final fresh production backup immediately before release. |
-| 2 | 2–3 h | Reuse isolated local synthetic Supabase and exact implementation. Separate Google test OAuth client and documented loopback callback; plan private trusted HTTPS for Android without new hosted project. No production endpoint/data, public exposure or paid services. |
-| 3 | 3–4 h | Actual expiry/API authorization and recovered service access; disposition of incomplete abandoned-object cleanup without deletion or unsafe retries. All mandatory acceptance/security gates passed, not merely waived. |
-| 4 | 2–3 h | Actual Android Chrome/PWA identity/install/update, login, permitted user flows, photos, logout privacy and targeted regressions using approved private trusted HTTPS; if infeasible mark BLOCKED. |
-| 5 | 2–3 h | Final gate review and explicit owner P07 approval, fresh verified backup, approved additive migrations + hosted Edge function, scoped artifact release, production smoke and reconciliation. |
-| 6 | 1–2 h | Initial owner/admin operating checks, monitoring, incident/rollback instructions and final checkpoint. |
+| Block | Scope and exit condition |
+| --- | --- |
+| 1 | Finish remaining essential P06 local authorization/session checks, using existing source, synthetic stack and prior evidence. Group narrowly targeted tests; no blanket regression repeats. |
+| 2 | Complete actual Google login and Android/PWA checks using an approved safe local method; confirm recovered service access and remaining release compatibility. Report unresolved gates instead of building elaborate infrastructure. |
+| 3 | Before any production change: complete a verified recoverable encrypted production backup by the simplest supported safe method, review migration/rollback and release candidate. Current backup adapter BLOCKED; no repeated custom credential adapters, no portable download approved. |
+| 4 | P07 only after required gates and separate explicit owner approval: controlled additive migration, Edge and allowlisted release, smoke/reconciliation and owner acceptance. |
+| 5 | Initial operating checks and final checkpoint. |
+
 
 ## Approved local-first P06 strategy (2026-12-08)
 Owner reports all hosted Supabase project slots occupied and explicitly approved local-first without creating another hosted project. This replaces the requirement to provision a new hosted test project, not the acceptance/security requirements. Keep current Free plan and Rp0 target. Do not pause/delete other projects, use other accounts to evade limits, install software, expose network ports, publish source, change production configuration or incur cost without separate approval.
 
-- Reuse exact local implementation HEAD and existing synthetic Supabase on home PC, after runtime identity and DNS preflight. Laptop is documentation/planning only while source and USB unavailable. Finish already-approved encrypted production backup first.
+- Reuse exact local implementation HEAD and existing synthetic Supabase on home PC, after runtime identity and DNS preflight. Laptop is documentation/planning only while source and USB unavailable. Proceed with essential isolated local P06 checks now. Production backup is postponed, not waived, and must pass before any production change or publication.
 - I01: verify exact local test endpoint, fail-closed config, isolation and no requests to production. For browser OAuth, use documented supported localhost callback, separate Google test client and authorized test accounts. Owner handles credentials privately. Do not add test redirects to production or use real production OAuth sessions. Actual Google test not yet run.
-- I02/I03: complete actual expiry/revocation, direct API permission tests through supported authorized synthetic workflows, preserve previous successful tests. I09 and I12: resolve outstanding cleanup safely and verify recovered Auth/REST/Storage access; no deletion or bypass of denied calls.
+- I02/I03: complete actual expiry/revocation, direct API permission tests through supported authorized synthetic workflows, preserve previous successful tests. I09 and I12: review whether optional abandoned-object cleanup can be excluded from this release; preserve private objects and untracked draft, no deletion or bypass of denied calls. Verify recovered Auth/REST/Storage access only to the extent required by recovery acceptance.
 - I11: plan Android on a trusted private HTTPS endpoint with synthetic data. Verify certificates, origin/redirect isolation, restricted access and device behavior. No public tunnel or firewall/port/certificate trust changes without explicit scoped approval; do not bypass browser certificate validation. If a safe zero-cost method is infeasible, stop and mark BLOCKED, not PASS.
 - Hosting-specific I01/I12 checks are not satisfied by local tests. Review production-compatible build/config, exact managed migration history, Edge/runtime compatibility, headers and deployment controls before release approval. No separate online preview is required as a default provisioning step; if a required check cannot be safely proven locally or by non-mutating inspection, document it as BLOCKED and obtain an approved safe test method. Any actual live smoke must be within separately approved P07 controlled release, not a substitute for unresolved pre-release security/recovery gates. P07 cannot start simply because local tests pass; explicit gate review and owner approval still required.
+
+## Proportionality and scope control — owner approved 2026-12-08
+- Work only on requirements needed for safe daily operation and release. Preserve completed PASS proofs; no redundant inventory, encryption, SQL, UI, or packaging tests unless a relevant change or concrete gap requires them.
+- Group related checks into a meaningful milestone; document once per milestone, failure requiring decision, or handoff, not every routine command. Do not introduce new features, tooling or services to satisfy a self-created task.
+- Stop the blocked production password-adapter work for now. No PostgreSQL portable download or installation, no repeated authentication attempts. Reassess the simplest supported encrypted backup method before release. All prior evidence and backup safety constraints retained.
+- Abandoned receipt cleanup enhancement is a deferral candidate, not a required new feature in the approved requirements; keep draft excluded, no deletion. Confirm any final scope disposition and residual storage risk in release review. No safety, financial integrity, authorization, recovery, Google login, Android or hosting verification gate silently waived.
+- Manual PowerShell workflow per owner. No Desktop Commander reconnection required.
 
 ## Already verified — do not repeat without relevant change
 Owner session lifecycle including natural renewal and Back/reload privacy; local module and accounting flows; 7 exact SQL migrations applied to synthetic pre-migration clone with legacy data parity; independent PostgreSQL recovery (23 data groups, 11 structural groups, 4 file bytes); pre-release restore drill; local fail-closed packaging; age direct-to-USB encryption and operator passphrase roundtrip with independently verified report/ciphertext. These are scoped synthetic/local proofs. They are NOT hosted release or full production backup proofs. Cleanup draft remains excluded; preserve all existing test/recovery artifacts.
