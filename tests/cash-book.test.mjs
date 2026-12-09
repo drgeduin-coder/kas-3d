@@ -22,3 +22,11 @@ test('opening balance and large exact integer arithmetic',()=>{
  assert.throws(()=>cashBook([row('x','2026-12-09','expense','-1')]));
  assert.throws(()=>cashBook([row('x','2026-02-31','expense','1')]));
 });
+test('same-date BDC sequence and personal initial funding are deterministic',()=>{
+ const b=cashBook([row('a','2026-12-09','expense','10',{transaction_no:10}),row('z','2026-12-09','receipt','20',{transaction_no:2})]);
+ assert.equal(b.entries[0].id,'z');
+ assert.equal(b.entries[0].balance,20n);
+ const p=cashBook([row('a','2026-12-09','expense','10',{personal_session_id:'one'}),row('z','2026-12-09','funding','20',{personal_session_id:'one'})]);
+ assert.equal(p.entries[0].id,'z');
+ assert.equal(p.balance,10n);
+});
