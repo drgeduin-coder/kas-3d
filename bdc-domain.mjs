@@ -9,3 +9,22 @@ export function reportTotals(rows,{periodId='',from='',to=''}={}){checkRange(fro
 export function historyRows(rows,{periodId='',from='',to='',type='',search='',status='',actor=''}={}){checkRange(from,to);const q=search.trim().toLowerCase(),a=actor.trim().toLowerCase();return rows.filter(r=>(!periodId||r.period_id===periodId)&&(!from||r.date>=from)&&(!to||r.date<=to)&&(!type||r.type===type)&&(!status||(status==='cancelled'?r.cancelled:status==='closed'?!r.cancelled&&r.period?.status==='CLOSED':!r.cancelled&&r.period?.status==='OPEN'))&&(!a||[r.actor,r.actorLabel].some(v=>String(v??'').toLowerCase().includes(a)))&&(!q||[r.description,r.cashier,r.note,r.transaction_no,r.period?.period_no].some(v=>String(v??'').toLowerCase().includes(q))))}
 export function stablePeriods(a,b){const signature=rows=>JSON.stringify(rows.map(p=>[p.id,String(p.version),p.status]).sort((x,y)=>x[0].localeCompare(y[0])));return signature(a)===signature(b)}
 export function requestCache(makeId=()=>crypto.randomUUID()){let previous=null;return {params(data){const key=JSON.stringify(data);if(!previous||previous.key!==key)previous={key,id:makeId()};return{...data,p_request_id:previous.id}},clear(){previous=null}}}
+
+// Bookkeeping uses exact integer rupiah. A handover is a cash outflow, not an operating expense.
+export function cashBook(rows,opening=0n){
+ const rank=r=>r.type==='handover'?1:0;
+ const ordered=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||rank(a)-rank(b)||String(a.created_at??a.confirmed_at??'').localeCompare(String(b.created_at??b.confirmed_at??''))||String(a.id??'').localeCompare(String(b.id??'')));
+ let balance=BigInt(opening),debit=0n,credit=0n,expenses=0n,handovers=0n;
+ const entries=ordered.map(r=>{
+  if(!validDate(r.date)||!['receipt','funding','expense','handover'].includes(r.type))throw Error('Data buku kas tidak valid.');
+  const amount=BigInt(r.amount);
+  if(amount<0n)throw Error('Nominal buku kas tidak valid.');
+  const incoming=r.type==='receipt'||r.type==='funding';
+  const d=!r.cancelled&&incoming?amount:0n,c=!r.cancelled&&!incoming?amount:0n;
+  if(!r.cancelled&&r.type==='expense')expenses+=amount;
+  if(!r.cancelled&&r.type==='handover')handovers+=amount;
+  debit+=d;credit+=c;balance+=d-c;
+  return {...r,debit:d,credit:c,balance};
+ });
+ return {opening:BigInt(opening),debit,credit,expenses,handovers,balance,entries};
+}
