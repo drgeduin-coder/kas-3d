@@ -91,7 +91,7 @@ begin
  begin
   insert into public.transactions(kind,transaction_date,category_id,amount,description) values('expense',d,cat::uuid,1,'SYNTHETIC old client write');
   raise exception 'TEST_DIRECT_INSERT_ALLOWED';
- exception when insufficient_privilege then null;end;
+ exception when insufficient_privilege then null;when raise_exception then if sqlerrm<>'LEGACY_LOCKED' then raise;end if;end;
  if (select balance from public.personal_session_summary where id=p1)<>'75000' then raise exception 'TEST_ACTIVE_BALANCE';end if;
  raise notice 'PASS: SESSION_1_OPEN_AND_EDIT; OVERSPEND_DENIED; STALE_DENIED; ADMIN_CLOSE_AND_FUNDING_EDIT_DENIED; DIRECT_WRITES_DENIED';
 
