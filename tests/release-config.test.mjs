@@ -6,8 +6,8 @@ const preview={environment:'preview',hostname:'release-test.kas-3d.pages.dev',br
 const cfg={environment:'preview',branch:preview.branch,hostname:preview.hostname,deploymentHost:'abc123def.kas-3d.pages.dev',url:preview.url,key:'sb_publishable_fixture'};
 const env={CF_PAGES:'1',CF_PAGES_BRANCH:cfg.branch,CF_PAGES_URL:'https://'+cfg.deploymentHost,
  KAS3D_SUPABASE_URL:cfg.url,KAS3D_SUPABASE_PUBLISHABLE_KEY:cfg.key};
-test('checked-in hosted policy remains disabled, without approved targets',()=>{
- assert.equal(APPROVED_HOSTED_TARGETS.length,0);
+test('checked-in hosted policy permits only the approved production target',()=>{
+ assert.deepEqual(APPROVED_HOSTED_TARGETS,[{environment:'production',branch:'main',hostname:'kas-3d.pages.dev',url:'https://erizugopfzsapxigtuxg.supabase.co'}]);
  assert.throws(()=>hostedConfig(cfg,cfg.deploymentHost));
  assert.throws(()=>pagesConfig(env));
 });
