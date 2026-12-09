@@ -5,14 +5,14 @@ REPO: drgeduin-coder/kas-3d (private)
 DOCUMENTATION_BRANCH: feature/3d-cash-manager
 IMPLEMENTATION_BRANCH: feature/cash-session-books
 IMPLEMENTATION_BASE: 13deba00f631a689a7c885435ddb2c7d6d4c1523
-HEAD: 93f33cedf603050983945d983744a6fe5db95ac3 (remote UX candidate; local migration commit 095a8ca not yet synced)
+HEAD: f95b24ec6ae93fe1ec9fbcb9f03a3863779212f2 (local and remote development candidate identical)
 PRODUCTION_BRANCH: main
 PRODUCTION_HEAD: 13deba00f631a689a7c885435ddb2c7d6d4c1523
 PRODUCTION_URL: https://kas-3d.pages.dev
 PRODUCTION_SUPABASE: erizugopfzsapxigtuxg
-CHECKPOINT: 3DCM-S01-OWNER-BROWSER-PASS-UX-REFINEMENT-20261209
-PREVIOUS_CHECKPOINT: 3DCM-S01-LOCAL-SCHEMA-INSTALLED-20261209
-STATUS: DEV; production LIVE unchanged. Local Node and rollback SQL PASS; schema installed; owner browser acceptance personal 8/8 and BDC 4/4 reported PASS. Local migration committed 095a8ca. Owner initially recorded test funding 500000 and expense 425000 before legacy activation; actual legacy reconciliation updated to 9826000 per screenshot, then personal workflow PASS. UX warning/next-session CTA patched remote 93f33ce; mock DOM 6/6 PASS, actual patched browser/build and admin UI/mobile checks pending. Production rollout not authorized.
+CHECKPOINT: 3DCM-S01-CANDIDATE-SYNCED-20261209
+PREVIOUS_CHECKPOINT: 3DCM-S01-OWNER-BROWSER-PASS-UX-REFINEMENT-20261209
+STATUS: DEV candidate synchronized and verified on GitHub; production LIVE unchanged at 13deba0. Local Node, rollback SQL, schema install, owner browser Personal 8/8 and BDC 4/4 PASS. UX refinement mock DOM 6/6 PASS; candidate Node syntax and Pages artifact tests 10/10 PASS per operator. Final UI checklist not yet explicitly completed; production rollout not authorized.
 PRIOR_GO_LIVE_EVIDENCE: 282c1ae5f8e1ac0654795121bc39bbff9a88c9ec; release runbook final acceptance 5ef3db85cf3862f117a4a65d2a398d30ec013d5a; AGENTS 8e24dae5a6c076828698f40170cf1dd7ee098f63. Historical full evidence retained in these commits.
 
 ## CURRENT OBJECTIVE
@@ -38,6 +38,6 @@ Owner explicitly approved development of sessions in Kas Pribadi and in-app debi
 - P07 production main stays live. No repeat P07 migration/deployment or old full financial backup work. No fixture dist publication. No unrelated cleanup/installation/new project.
 
 ## NEXT ACTION
-1. User local commit 095a8ca contains only verified migration 20261209093302_personal_cash_sessions.sql. Remote feature/cash-session-books now at 93f33cedf603050983945d983744a6fe5db95ac3 with UX-only app.js/style.css changes since f4881c4. Verify exact local baseline/diff/hash and remote candidate; merge nonconflicting remote into local dev branch (no force/reset). Run syntax and targeted Pages artifact tests, push only feature branch after confirming main still 13deba0; verify remote SHA and migration/draft equivalence. Preview isolation prior setting None; do not deploy.
-2. Browser refresh on existing synthetic local server (no restart necessary for static files). Owner checks next-session CTA after closing active synthetic session at exact balance, plus narrow-screen ledger scroll. Legacy inactive notice tested using mock DOM, not rerun by resetting staging. Admin UI check pending; SQL role denial previously PASS. If needed temporarily grant existing synthetic admin personal access through approved local owner UI and restore; no production grant. No repeat SQL or full owner checklist.
-3. Record release candidate and remaining limitations; request separate production rollout approval only after target checks and legacy cutover/rollback plan. Production additive migration before frontend; explicit actual owner reconciliation/activation after publication. Old frontend incompatible after activation, no rollback to old client at that stage. No intentional data loss.
+1. Development candidate f95b24ec6ae93fe1ec9fbcb9f03a3863779212f2 pushed by owner, independently verified remote identical. Actual migration 20261209093302_personal_cash_sessions.sql matches tested draft exactly (blob 5b931acf847d5a5b4a094537343d1ac134692270). Production main independently verified identical to 13deba00f631a689a7c885435ddb2c7d6d4c1523. No further push, migration generation or repeated passing tests required. Local untracked supabase/.temp/cli-latest preserved.
+2. Complete remaining final UI checklist: next-session CTA after close, mobile-width book readability, admin book access but no open/close authority. Wait for explicit owner result; distinguish checklist observations from independent verification. No fake production writes, no staging reset. Restore temporary local membership only if actually changed, according to baseline.
+3. After final acceptance, prepare controlled production rollout: additive migration first; verify preservation and schema; publish candidate on main only after separate owner approval. Explicit actual owner legacy reconciliation/activation after publication; old client is incompatible after activation, so no rollback to old frontend after activation. No intentional data loss. No P07 rework or new cost.
