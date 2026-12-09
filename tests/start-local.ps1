@@ -1,7 +1,7 @@
 $ErrorActionPreference='Stop'
 $w=Split-Path $PSScriptRoot -Parent
 $stage='D:\AI-Studio\3D-Cash-Manager\kas3d-staging'
-if((git -C $w branch --show-current) -ne 'local/3d-cash-manager-implementation'){throw 'Wrong worktree'}
+if((git -C $w branch --show-current) -ne 'local/cash-session-books'){throw 'Wrong session-books worktree'}
 $db='supabase_db_kas3d-staging'
 $i=(docker inspect $db|ConvertFrom-Json)[0]
 if($i.Config.Labels.'com.supabase.cli.project' -ne 'kas3d-staging' -or !$i.State.Running -or (Test-Path (Join-Path $stage 'supabase\.temp\project-ref'))){throw 'Staging mismatch'}
