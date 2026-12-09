@@ -12,8 +12,9 @@ export function requestCache(makeId=()=>crypto.randomUUID()){let previous=null;r
 
 // Bookkeeping uses exact integer rupiah. A handover is a cash outflow, not an operating expense.
 export function cashBook(rows,opening=0n){
- const rank=r=>r.type==='handover'?1:0;
- const ordered=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||rank(a)-rank(b)||String(a.created_at??a.confirmed_at??'').localeCompare(String(b.created_at??b.confirmed_at??''))||String(a.id??'').localeCompare(String(b.id??'')));
+ const rank=r=>r.type==='handover'?2:r.type==='funding'&&r.personal_session_id?0:1;
+ const compareNo=(a,b)=>{if(a.transaction_no==null||b.transaction_no==null)return 0;const x=BigInt(a.transaction_no),y=BigInt(b.transaction_no);return x<y?-1:x>y?1:0};
+ const ordered=[...rows].sort((a,b)=>a.date.localeCompare(b.date)||rank(a)-rank(b)||compareNo(a,b)||String(a.created_at??a.confirmed_at??'').localeCompare(String(b.created_at??b.confirmed_at??''))||String(a.id??'').localeCompare(String(b.id??'')));
  let balance=BigInt(opening),debit=0n,credit=0n,expenses=0n,handovers=0n;
  const entries=ordered.map(r=>{
   if(!validDate(r.date)||!['receipt','funding','expense','handover'].includes(r.type))throw Error('Data buku kas tidak valid.');
