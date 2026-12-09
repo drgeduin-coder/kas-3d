@@ -6,3 +6,29 @@ body[data-module=bdc] button:not(.secondary),body[data-module=bdc] .metric:first
 .cash-book{min-width:0}.cash-book-scroll{width:100%;overflow-x:auto;margin-top:16px}.cash-book-table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums;font-size:14px}.cash-book-table th,.cash-book-table td{border-bottom:1px solid #e4ecef;padding:12px 8px;text-align:left;vertical-align:top}.cash-book-table th:nth-child(n+3),.cash-book-table td:nth-child(n+3){text-align:right;white-space:nowrap}.cash-book-table td:nth-child(2){min-width:150px;overflow-wrap:anywhere}.cash-book-table small{display:block;color:#56717e}.cash-book-table tfoot{font-weight:700;background:#f2f6f8}.cash-book-table tfoot td{text-align:right;white-space:nowrap}.cash-book-table button{display:block;margin-top:8px;font-size:12px;padding:6px 9px}@media(max-width:600px){.cash-book{padding:12px}.cash-book-table{font-size:12px;min-width:480px}.cash-book-table td,.cash-book-table th{padding:8px 5px}}
 
 .personal-session-notice{border-left:4px solid #2557a7;background:#eaf1fb}.personal-session-notice h3{margin:0 0 8px}.personal-session-notice p{line-height:1.5;margin:0 0 12px}
+
+/* Shared four-tab daily workflow. Native buttons remain keyboard accessible. */
+.module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.module-heading h2{margin:0}.settings-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;flex:none}
+.workflow-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0}
+.workflow-nav button{min-width:0;min-height:44px;line-height:1.2;padding:12px 6px;font-weight:600}
+.workflow-nav button:focus-visible,.workflow-actions button:focus-visible,.settings-button:focus-visible{outline:3px solid #142b38;outline-offset:2px}
+.session-hero{background:#2557a7;color:white;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+body[data-module=bdc] .session-hero{background:#087b5e}
+.session-hero-label{font-size:14px;font-weight:600;color:#fff}
+.session-hero>span,.session-hero small,.session-hero-stats span{font-size:14px;opacity:.9}
+.session-hero-balance{font-size:clamp(26px,5vw,38px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.session-hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid #ffffff55;padding-top:14px}
+.session-hero-stats>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.session-hero-stats b{font-size:clamp(15px,3vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.session-hero progress{width:100%;height:8px;border:0;border-radius:99px;overflow:hidden;appearance:none;background:#ffffff44;color:white}
+.session-hero progress::-webkit-progress-bar{background:#ffffff44;border-radius:99px}
+.session-hero progress::-webkit-progress-value{background:white;border-radius:99px}
+.session-hero progress::-moz-progress-bar{background:white;border-radius:99px}
+.workflow-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.workflow-actions:empty{display:none}
+.workflow-actions>button{flex:1 1 140px;min-height:48px;font-weight:600}
+.workflow-close h3{margin:0 0 8px}
+.workflow-close h3:not(:first-child){margin-top:20px;padding-top:16px;border-top:1px solid #e4ecef}
+.workflow-close p{line-height:1.5;color:#45616e;margin:0 0 12px}
+@media(max-width:600px){.workflow-nav{gap:4px}.workflow-nav button{font-size:12px;padding:10px 3px}.session-hero{padding:17px;border-radius:16px}.workflow-actions>button{flex-basis:120px;font-size:14px}.module-heading h2{font-size:20px}}
