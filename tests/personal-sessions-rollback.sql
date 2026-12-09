@@ -8,7 +8,22 @@ begin
  select mm.user_id into own from public.module_memberships mm join public.members m on m.user_id=mm.user_id where mm.module_id='personal' and mm.role='owner' and m.active order by mm.user_id limit 1;
  select mm.user_id into adm from public.module_memberships mm join public.members m on m.user_id=mm.user_id where mm.module_id='personal' and mm.role='admin' and m.active and exists(select 1 from public.module_memberships b where b.module_id='bdc' and b.user_id=mm.user_id) order by mm.user_id limit 1;
  select id into cat from public.categories where active order by id limit 1;
+ -- Reuse an existing synthetic admin; grant only missing module access inside this
+ -- rollback-only transaction. Never promote, demote or replace an owner.
+ if adm is null then
+  select m.user_id into adm from public.members m
+   where m.active and m.role='admin'
+   and not exists(select 1 from public.module_memberships x where x.user_id=m.user_id and x.role='owner')
+   order by m.user_id limit 1;
+  if adm is not null then
+   insert into public.module_memberships(module_id,user_id,role)
+    values('personal',adm,'admin'),('bdc',adm,'admin')
+    on conflict(module_id,user_id) do nothing;
+   raise notice 'TEST: TEMPORARY SYNTHETIC ADMIN MEMBERSHIPS (ROLLBACK ONLY)';
+  end if;
+ end if;
  if own is null or adm is null or cat is null then raise exception 'TEST_FIXTURE_ROLE_OR_CATEGORY_MISSING';end if;
+ if not exists(select 1 from public.module_memberships where module_id='personal' and user_id=adm and role='admin') or not exists(select 1 from public.module_memberships where module_id='bdc' and user_id=adm and role='admin') then raise exception 'TEST_FIXTURE_ADMIN_ACCESS_MISMATCH';end if;
  if (select legacy_balance::numeric<0 from public.personal_cash_state) or exists(select 1 from public.transactions where not cancelled and transaction_date>(now() at time zone 'Asia/Jakarta')::date) then raise exception 'TEST_LEGACY_FIXTURE_NOT_RECONCILABLE';end if;
  perform set_config('cashbook_test.owner',own::text,true);
  perform set_config('cashbook_test.admin',adm::text,true);
