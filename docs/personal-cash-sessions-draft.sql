@@ -257,7 +257,44 @@ begin
     if tx_kind='funding' then raise exception 'FUNDING_REQUIRED';end if;
     update public.transactions set cancelled=true where id=tx_id;
    else
-    if coalesce(p_data->>'date','') !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'INVALID_DATE';end if;
+    if coalesce(p_data->>'date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2} then raise exception 'INVALID_DATE';end if;
+    tx_date:=(p_data->>'date')::date;
+    if tx_date<p.opened_on or tx_date>today_date then raise exception 'DATE_OUTSIDE_SESSION';end if;
+    description_value:=trim(coalesce(p_data->>'description',''));note_value:=coalesce(p_data->>'note','');
+    if length(description_value) not between 1 and 500 or length(note_value)>2000 then raise exception 'VALIDATION_ERROR';end if;
+    category:=null;
+    if tx_kind='expense' then
+     if coalesce(p_data->>'category_id','') !~ '^[0-9a-fA-F-]{36}$' then raise exception 'CATEGORY_REQUIRED';end if;
+     category:=(p_data->>'category_id')::uuid;
+     if not exists(select 1 from public.categories x where x.id=category and (x.active or (p_action='edit' and x.id=t.category_id))) then raise exception 'CATEGORY_INVALID';end if;
+    end if;
+    if tx_kind='funding' and tx_date<>p.opened_on then raise exception 'FUNDING_DATE_IMMUTABLE';end if;
+    if p_action='create' then
+     insert into public.transactions(kind,transaction_date,category_id,amount,description,note,created_by,personal_session_id)
+      values('expense',tx_date,category,amount_value::bigint,description_value,note_value,actor_id,p.id) returning id into tx_id;
+    else
+     update public.transactions set transaction_date=tx_date,category_id=category,amount=amount_value::bigint,description=description_value,note=note_value where id=tx_id;
+    end if;
+   end if;
+   if exists(select 1 from (select sum(case when kind='funding' then amount else -amount end) over(order by transaction_date,case when kind='funding' then 0 else 1 end,created_at,id rows unbounded preceding) running from public.personal_effective_transactions where personal_session_id=p.id and not cancelled) q where q.running<0) then raise exception 'NEGATIVE_BALANCE';end if;
+  end if;
+ end if;
+ select revision into strict next_revision from public.personal_cash_control where singleton;
+ result_json:=jsonb_build_object('operation',p_action,'session_id',session_id,'transaction_id',tx_id,'revision',next_revision::text);
+ if p_action in ('activate','open','close','correct') then
+  insert into public.personal_cash_audit(session_id,actor,operation,request_id,before_data,after_data)
+   values(session_id,actor_id,p_action,p_request_id,before_json,after_json);
+ end if;
+ insert into personal_private.request_journal(actor,request_id,payload,result) values(actor_id,p_request_id,payload_json,result_json);
+ return result_json;
+end $$;
+create function public.personal_cash_mutate(p_action text,p_expected_revision bigint,p_request_id uuid,p_data jsonb)
+returns jsonb language sql security invoker set search_path='' as $$
+ select personal_private.mutate(p_action,p_expected_revision,p_request_id,p_data)
+$$;
+revoke all on function personal_private.mutate(text,bigint,uuid,jsonb),public.personal_cash_mutate(text,bigint,uuid,jsonb) from public,anon,authenticated;
+grant execute on function personal_private.mutate(text,bigint,uuid,jsonb),public.personal_cash_mutate(text,bigint,uuid,jsonb) to authenticated;
+ then raise exception 'INVALID_DATE';end if;
     tx_date:=(p_data->>'date')::date;
     if tx_date<p.opened_on or tx_date>today_date then raise exception 'DATE_OUTSIDE_SESSION';end if;
     description_value:=trim(coalesce(p_data->>'description',''));note_value:=coalesce(p_data->>'note','');
