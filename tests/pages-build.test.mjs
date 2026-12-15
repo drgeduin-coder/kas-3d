@@ -13,12 +13,12 @@ async function fixture(omit){
 const preview={environment:'preview',hostname:'release-test.kas-3d.pages.dev',branch:'release-test',url:'https://syntheticfixture.supabase.co'};
 const env={CF_PAGES:'1',CF_PAGES_BRANCH:preview.branch,CF_PAGES_URL:'https://abc123def.kas-3d.pages.dev',
  KAS3D_SUPABASE_URL:preview.url,KAS3D_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_fixture'};
-test('only 16 browser assets plus Cloudflare _headers, no internal SQL, secrets or tests',async()=>{
+test('only 17 browser assets plus Cloudflare _headers, no internal SQL, secrets or tests',async()=>{
  const root=await fixture();
  for(const dir of ['supabase','docs','tests','.ai']){await mkdir(path.join(root,dir));await writeFile(path.join(root,dir,'private.txt'),'synthetic marker')}
  await writeFile(path.join(root,'.env'),'SYNTHETIC_MARKER=not-a-real-secret');
  const result=await buildPages(root,{});
- assert.equal(result.length,17);
+ assert.equal(result.length,18);
  assert.deepEqual((await readdir(path.join(root,'dist'))).sort(),[...OUTPUT_FILES].sort());
  assert.deepEqual(await verifyPages(root,{}),result);
  assert.match(await readFile(path.join(root,'dist','runtime-config.js'),'utf8'),/CASH_MANAGER_CONFIG = null;/);
@@ -38,7 +38,7 @@ test('tampered output fails hash comparison, including Cloudflare security heade
 test('Cloudflare environment with zero approved targets fails before artifact generation',async()=>{const root=await fixture();await assert.rejects(buildPages(root,env),/Konfigurasi rilis/);assert.ok(!(await readdir(root)).includes('dist'))});
 test('synthetic isolated preview generates scoped public config and CSP, source stays disabled',async()=>{
  const root=await fixture(),result=await buildPages(root,env,[preview]);
- assert.equal(result.length,17);
+ assert.equal(result.length,18);
  assert.deepEqual(await verifyPages(root,env,[preview]),result);
  const runtime=await readFile(path.join(root,'dist','runtime-config.js'),'utf8');
  assert.match(runtime,/syntheticfixture\.supabase\.co/);
@@ -58,4 +58,12 @@ test('preview environment never emits a production endpoint, secret key or anoth
   const root=await fixture();await assert.rejects(buildPages(root,{...env,...changed},approved),/Konfigurasi rilis/);
   assert.ok(!(await readdir(root)).includes('dist'));
  }
+});
+
+test('PWA branding preserves identity and requires the maskable icon',async()=>{
+ const root=await fixture(),p=path.join(root,'manifest.webmanifest'),m=JSON.parse(await readFile(p,'utf8'));
+ assert.equal(m.name,'3D Cash Manager');assert.equal(m.short_name,'3D Cash');assert.equal(m.start_url,'./');assert.equal(m.scope,'./');assert.equal(m.display,'standalone');assert.equal(m.background_color,'#0c1323');assert.equal(m.theme_color,'#0c1323');
+ const icon=m.icons.find(i=>i.purpose==='maskable');assert.deepEqual(icon,{src:'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'});
+ const html=await readFile(path.join(root,'index.html'),'utf8');assert.match(html,/<link rel="icon"[^>]+href="\.\/icon-192\.png"/);assert.match(html,/<img class="login-brand" src="\.\/icon-192\.png"/);
+ m.icons=m.icons.filter(i=>i.purpose!=='maskable');await writeFile(p,JSON.stringify(m));await assert.rejects(buildPages(root,{}),/PWA maskable icon missing/);assert.ok(!(await readdir(root)).includes('dist'));
 });

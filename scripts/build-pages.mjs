@@ -5,7 +5,7 @@ import {lstat,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {pagesConfig} from '../release-config.mjs';
 
 // Only these browser assets and the Cloudflare header manifest can reach a published artifact.
-export const ASSETS=Object.freeze(['index.html','style.css','app.js','runtime-config.js','manifest.webmanifest','sw.js','icon.svg','icon-192.png','icon-512.png','module-access.mjs','module-admin.mjs','bdc-correction.mjs','bdc-domain.mjs','bdc-export.mjs','bdc-receipts.mjs','bdc-ui.mjs']);
+export const ASSETS=Object.freeze(['index.html','style.css','app.js','runtime-config.js','manifest.webmanifest','sw.js','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','module-access.mjs','module-admin.mjs','bdc-correction.mjs','bdc-domain.mjs','bdc-export.mjs','bdc-receipts.mjs','bdc-ui.mjs']);
 export const OUTPUT_FILES=Object.freeze([...ASSETS,'_headers']);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const allowed=new Set(ASSETS);
@@ -22,6 +22,7 @@ async function sourceFiles(root){
  const ref=(s,from)=>{if(typeof s!=='string'||!allowed.has(s.replace(/^\.\//,'')))throw Error('Unlisted local dependency in '+from)};
  for(const icon of manifest.icons??[])ref(icon.src,'manifest.webmanifest');
  if(![192,512].every(n=>manifest.icons?.some(i=>i.src==='icon-'+n+'.png'&&i.sizes===n+'x'+n)))throw Error('PWA PNG icons missing');
+ if(!manifest.icons?.some(i=>i.src==='icon-maskable-512.png'&&i.sizes==='512x512'&&i.type==='image/png'&&i.purpose==='maskable'))throw Error('PWA maskable icon missing');
  const html=files.get('index.html').toString('utf8');
  for(const m of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/g))ref(m[1],'index.html');
  for(const [name,bytes] of files)if(/\.(?:mjs|js)$/.test(name)){

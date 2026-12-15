@@ -28,7 +28,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
 try{
  for(const name of ASSETS){const r=await fetch(base+'/'+name);assert.equal(r.status,200,name);assert.deepEqual(Buffer.from(await r.arrayBuffer()),await readFile(path.join(dist,name)))}
- console.log('PASS 16 browser assets served byte-identical with fail-closed CSP');
+ console.log('PASS 17 browser assets served byte-identical with fail-closed CSP');
  for(const name of ['_headers','.git/config','.ai/STATE.md','AGENTS.md','README.md','docs/3d-cash-manager-requirements.md','tests/pages-build.test.mjs','supabase/migrations/20261207042026_bdc_abandoned_receipt_cleanup.sql','supabase/functions/bdc-validate-receipt/index.ts','.env','scripts/build-pages.mjs']){const r=await fetch(base+'/'+name);assert.equal(r.status,404,name)}
  console.log('PASS _headers and private internal paths not served');
  const profile=await mkdtemp(path.join(os.tmpdir(),'kas3d-pages-browser-profile-'));
